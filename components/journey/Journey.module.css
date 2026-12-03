@@ -109,18 +109,18 @@
 .attach,
 .cta {
   font-family: var(--font-label);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1.35;
 }
-/* Phones: 12px, the smallest size that is still comfortable to read (the root size is 14px there). */
+/* Phones: 12px, as the site's labels (see text-label in globals.css). */
 @media (max-width: 767px) {
   .period,
   .meta,
   .attach,
   .cta {
-    font-size: 0.8572rem;
+    font-size: 0.75rem;
     letter-spacing: 0.04em;
   }
 }
@@ -279,14 +279,14 @@
 :global(:root[lang="fa"]) .meta,
 :global(:root[lang="fa"]) .attach,
 :global(:root[lang="fa"]) .cta {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
 }
 @media (max-width: 767px) {
   :global(:root[lang="fa"]) .period,
   :global(:root[lang="fa"]) .meta,
   :global(:root[lang="fa"]) .attach,
   :global(:root[lang="fa"]) .cta {
-    font-size: 0.8572rem;
+    font-size: 0.8125rem;
   }
 }
 
