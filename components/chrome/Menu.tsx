@@ -39,13 +39,16 @@ export function Menu({
   const lenis = useLenis();
   const pathname = usePathname();
   const tl = useRef<gsap.core.Timeline | null>(null);
+  /** Whether the menu was open on the previous run of the effect below. */
+  const wasOpen = useRef(false);
 
   useGSAP(
     () => {
       const el = root.current!;
+      // Visibility is not part of the timeline: the menu is shown before it plays (so Close can take
+      // focus at once) and hidden again only when the closing animation has finished.
       tl.current = gsap
-        .timeline({ paused: true })
-        .set(el, { visibility: "visible" })
+        .timeline({ paused: true, onReverseComplete: () => void (el.style.visibility = "") })
         .fromTo(el, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9 })
         .from("[data-menu-item]", { yPercent: 110, duration: 0.8, stagger: 0.04 }, 0.25)
         .from("[data-menu-meta]", { autoAlpha: 0, y: 12, duration: 0.6, stagger: 0.04 }, 0.45);
@@ -58,14 +61,28 @@ export function Menu({
     if (!t) return;
     // Reduced motion: the same timeline, played fast enough to read as an instant cut.
     const fast = prefersReducedMotion();
+    const el = root.current;
     if (open) {
       lenis?.stop();
+      if (el) {
+        el.style.visibility = "visible";
+        // Short screens scroll inside the menu: always open at the top, not where it was left.
+        el.querySelector("[data-lenis-prevent]")?.scrollTo(0, 0);
+      }
       t.timeScale(fast ? 40 : 1).play();
-      root.current?.querySelector<HTMLElement>("[data-menu-close]")?.focus({ preventScroll: true });
+      // A hidden element cannot take focus, which is why the menu is made visible above first.
+      el?.querySelector<HTMLElement>("[data-menu-close]")?.focus({ preventScroll: true });
     } else {
+      // Closing (not the first, closed render): give focus back to the Menu button. The menu is inert
+      // by now, so a focused Close or link has already dropped focus to the page body.
+      const active = document.activeElement;
+      if (wasOpen.current && (!active || active === document.body || el?.contains(active))) {
+        document.querySelector<HTMLElement>('[aria-controls="site-menu"]')?.focus({ preventScroll: true });
+      }
       t.timeScale(fast ? 40 : 1.6).reverse();
       lenis?.start();
     }
+    wasOpen.current = open;
   }, [open, lenis]);
 
   useEffect(() => {
@@ -117,7 +134,7 @@ export function Menu({
         </div>
       </div>
 
-      <div data-lenis-prevent className="grid-12 min-h-0 flex-1 content-between gap-y-8 overflow-y-auto overscroll-contain pt-4 pb-6 md:content-center md:pb-10">
+      <div data-lenis-prevent className="grid-12 min-h-0 flex-1 content-between gap-y-8 overflow-y-auto overscroll-contain pt-4 pb-6 md:pb-10 md:[align-content:safe_center]">
         <nav aria-label={menuLabels.title} className="col-span-full md:col-span-8">
           <ul className="group/menu">
             {items.map((item) => (
