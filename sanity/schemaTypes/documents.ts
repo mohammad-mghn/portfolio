@@ -247,7 +247,7 @@ export const journey = defineType({
   fields: [
     defineField({
       name: "stops",
-      description: "Oldest first. A job or venture is a big stop; put the project cards built there right after it.",
+      description: "Oldest first. A job or venture is a big stop; a project card is an optional small stop after it.",
       type: "array",
       of: [
         defineArrayMember({

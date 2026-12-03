@@ -2,11 +2,11 @@
  * Seed content: the full experience list (word for word from LinkedIn, read 17 Nov 2026) and the
  * 3D journey on the home page.
  *
- * The journey follows work experience, oldest first. A stop only points at things that already
- * exist: experience roles, a venture, or 1–3 projects. Names, dates and covers are read from those,
- * so nothing is typed twice. Roles are the big stops; the projects built there follow as small cards.
- * A venture is its own product, so it gets no project card: one would only repeat the stop before it.
- * The one exception is a "note": a free-text stop, used for the closing "Now" card.
+ * The journey follows work experience, oldest first: one stop per company or venture, closing on
+ * the "Now" note. A stop only points at things that already exist (experience roles or a venture),
+ * so names and dates are never typed twice. The one exception is the note, a free-text stop.
+ * Project cards are a stop type the CMS still offers, but the home journey leaves them out: the
+ * projects live on /work and in Selected work, and here they doubled the section's length.
  */
 import type { L } from "@/lib/content/types";
 import type { SeedImage } from "./site";
@@ -43,23 +43,16 @@ export const journey: { _id: "journey"; _type: "journey"; stops: SeedJourneyStop
   _id: "journey",
   _type: "journey",
   stops: [
-    // 2021 — freelance years, and the open-source work from the same time
+    // 2021 — freelance years
     { _key: "freelance", _type: "journeyRole", roles: ["experience.freelance"], weight: "minor" },
-    { _key: "p-lusyman", _type: "journeyProject", projects: ["project.lusyman"] },
-    { _key: "p-windows-11", _type: "journeyProject", projects: ["project.windows-11"] },
-    { _key: "p-dev-tools", _type: "journeyProject", projects: ["project.dev-tab", "project.devs-event"] },
-    { _key: "p-irtc", _type: "journeyProject", projects: ["project.irtc"] },
 
-    // 2024 — Pishgaman Farda (full-time) and the client projects built there
+    // 2024 — Pishgaman Farda (full-time)
     {
       _key: "pishgaman-farda",
       _type: "journeyRole",
       roles: ["experience.pishgaman-frontend", "experience.pishgaman-senior"],
       weight: "minor",
     },
-    { _key: "p-salecar", _type: "journeyProject", projects: ["project.salecar"] },
-    { _key: "p-sinkara", _type: "journeyProject", projects: ["project.sinkara"] },
-    { _key: "p-company-sites", _type: "journeyProject", projects: ["project.rehansa", "project.venus-itc", "project.pttfco"] },
 
     // 2024 — university association
     { _key: "amcsui", _type: "journeyRole", roles: ["experience.amcsui-frontend", "experience.amcsui-technical-lead"], weight: "minor" },
