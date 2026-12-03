@@ -61,7 +61,7 @@ export async function Contact({
               <p className="text-label mb-3 opacity-60">{t("openTo")}</p>
               <ul className="flex flex-wrap gap-2">
                 {site.openTo.map((x) => (
-                  <li key={x} className="text-label rounded-full border border-hair px-3 py-2">
+                  <li key={x} className="chip text-label">
                     {x}
                   </li>
                 ))}
@@ -80,7 +80,7 @@ export async function Contact({
                 data-cursor="talk"
                 target="_blank"
                 rel="noreferrer"
-                className="text-label rounded-full bg-accent px-4 py-2.5 text-night transition-colors duration-500 ease-house hover:bg-night-ink"
+                className="pill pill-solid text-label"
               >
                 {t("book")} <span aria-hidden className="inline-block rtl:-scale-x-100">↗</span>
               </a>
@@ -92,7 +92,7 @@ export async function Contact({
                 data-cursor="open"
                 target="_blank"
                 rel="noreferrer"
-                className="text-label rounded-full border border-current/30 px-4 py-2.5 transition-colors duration-500 ease-house hover:border-accent-text hover:text-accent-text"
+                className="pill pill-outline text-label"
               >
                 LinkedIn <span aria-hidden className="inline-block rtl:-scale-x-100">↗</span>
               </a>
@@ -100,7 +100,7 @@ export async function Contact({
             <Link
               href="/resume"
               data-cursor="go"
-              className="text-label rounded-full border border-current/30 px-4 py-2.5 transition-colors duration-500 ease-house hover:border-accent-text hover:text-accent-text"
+              className="pill pill-outline text-label"
             >
               {t("resume")}
             </Link>

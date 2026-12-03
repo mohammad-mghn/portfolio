@@ -86,7 +86,7 @@ export default async function ResumePage({ params }: PageProps<"/[locale]/resume
               href="/resume.pdf"
               target="_blank"
               rel="noreferrer"
-              className="text-label inline-flex items-center gap-3 rounded-full bg-ink px-5 py-3.5 text-paper transition-colors duration-500 ease-house hover:bg-accent-ink"
+              className="pill text-label bg-ink text-paper hover:bg-accent-ink"
             >
               {t("pdf")} <span aria-hidden>↓</span>
             </a>
@@ -171,7 +171,7 @@ export default async function ResumePage({ params }: PageProps<"/[locale]/resume
         <Block label={t("skills")}>
           <ul className="flex flex-wrap gap-2" data-reveal>
             {about.tools.map((tool) => (
-              <li key={tool} className="rounded-full border border-hair px-3 py-1.5">
+              <li key={tool} className="chip">
                 {tool}
               </li>
             ))}

@@ -123,7 +123,7 @@ export async function ExperienceTimeline({
                               <Link
                                 href={`/work/${p.slug}`}
                                 scroll={false}
-                                className="text-label inline-flex items-center gap-2 rounded-full border border-hair px-3 py-2 transition-colors duration-500 ease-house hover:border-ink"
+                                className="chip text-label"
                               >
                                 {p.title}
                                 <span aria-hidden className="inline-block rtl:-scale-x-100">

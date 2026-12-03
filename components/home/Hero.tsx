@@ -56,7 +56,7 @@ export async function Hero({ locale, site }: { locale: Locale; site: SiteSetting
           </p>
           <ul className="intro-fade flex flex-wrap gap-2" style={{ "--d": "0.75s" } as React.CSSProperties} data-swarm="frame">
             {site.roles.map((r) => (
-              <li key={`${r.title}-${r.org}`} className="text-label flex items-center gap-2 rounded-full border border-hair px-3 py-2">
+              <li key={`${r.title}-${r.org}`} className="chip text-label">
                 <span className="size-1.5 rotate-45 bg-accent" aria-hidden />
                 {r.href ? (
                   <a href={r.href} target="_blank" rel="noreferrer" className="hover:text-accent-text">
@@ -77,14 +77,14 @@ export async function Hero({ locale, site }: { locale: Locale; site: SiteSetting
             <a
               href="#contact"
               data-cursor="talk"
-              className="text-label rounded-full bg-accent px-5 py-3.5 text-night transition-colors duration-500 ease-house hover:bg-ink hover:text-paper"
+              className="pill pill-solid text-label"
             >
               {t("talk")}
             </a>
             <a
               href="#work"
               data-cursor="view"
-              className="text-label rounded-full border border-ink/25 px-5 py-3.5 transition-colors duration-500 ease-house hover:border-ink"
+              className="pill pill-outline text-label"
             >
               {t("work")}
             </a>

@@ -239,6 +239,54 @@
     letter-spacing: 0.06em;
   }
 }
+/*
+ * Pills: one shape for every round button and link, in two fills, plus a quieter chip for labels.
+ * Combine with text-label (or another text size): `pill pill-outline text-label`.
+ * Hover colours read --accent-text and --pill-hover-*, so night surfaces restyle them by setting those.
+ */
+@utility pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  transition:
+    color 0.5s var(--ease-house),
+    background-color 0.5s var(--ease-house),
+    border-color 0.5s var(--ease-house);
+}
+@utility pill-solid {
+  background: var(--accent);
+  color: var(--night);
+  &:hover {
+    background: var(--pill-hover-bg, var(--ink));
+    color: var(--pill-hover-fg, var(--paper));
+  }
+}
+@utility pill-outline {
+  border: 1px solid color-mix(in oklab, currentColor 25%, transparent);
+  &:hover {
+    border-color: var(--accent-text);
+    color: var(--accent-text);
+  }
+}
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--hair);
+  transition:
+    color 0.5s var(--ease-house),
+    border-color 0.5s var(--ease-house);
+  &:is(a, button):hover {
+    border-color: var(--accent-text);
+    color: var(--accent-text);
+  }
+}
 @utility accent {
   font-family: var(--font-accent);
   font-style: italic;

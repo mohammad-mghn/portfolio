@@ -7,7 +7,7 @@ export function MoreLink({ href, label, className }: { href: string; label: stri
     <Link
       href={href}
       className={clsx(
-        "text-label inline-flex items-center gap-3 rounded-full border border-current/25 px-5 py-3.5 transition-colors duration-500 ease-house hover:border-accent-text hover:text-accent-text",
+        "pill pill-outline text-label",
         className,
       )}
       data-reveal

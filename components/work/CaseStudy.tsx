@@ -101,7 +101,7 @@ export async function CaseStudy({
         <div className={clsx("col-span-full flex flex-wrap items-center justify-between gap-4", fade)} style={{ "--d": "0.4s" } as React.CSSProperties}>
           <ul className="flex flex-wrap gap-1.5">
             {project.stack.map((s) => (
-              <li key={s} className="text-label rounded-full border border-hair px-3 py-1.5">
+              <li key={s} className="chip text-label">
                 {s}
               </li>
             ))}
@@ -114,11 +114,11 @@ export async function CaseStudy({
                   target="_blank"
                   rel="noreferrer"
                   className={clsx(
-                    "inline-flex items-center rounded-full transition-colors duration-500 ease-house",
+                    "pill",
                     // The first link is the main action (the live site when there is one): clearly bigger.
                     i === 0
-                      ? "gap-3 bg-ink px-8 py-4.5 font-mono text-[0.9rem] tracking-[0.08em] text-paper uppercase hover:bg-accent-ink"
-                      : "text-label gap-2 border border-ink/25 px-5 py-3.5 hover:border-ink",
+                      ? "bg-ink px-8 py-4.5 font-mono text-[0.9rem] tracking-[0.08em] text-paper uppercase hover:bg-accent-ink"
+                      : "pill-outline text-label",
                   )}
                 >
                   {l.label} <span aria-hidden className="inline-block rtl:-scale-x-100">↗</span>

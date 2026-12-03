@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/founding
 }
 
 const pill =
-  "text-label inline-flex items-center gap-2 rounded-full border border-current/25 px-4 py-2.5 transition-colors duration-500 ease-house hover:border-accent-text hover:text-accent-text";
+  "pill pill-outline text-label";
 
 export default async function FoundingPage({ params }: PageProps<"/[locale]/founding">) {
   const { locale } = await params;
