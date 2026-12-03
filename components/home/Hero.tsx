@@ -59,7 +59,7 @@ export async function Hero({ locale, site }: { locale: Locale; site: SiteSetting
               <li key={`${r.title}-${r.org}`} className="text-label flex items-center gap-2 rounded-full border border-hair px-3 py-2">
                 <span className="size-1.5 rotate-45 bg-accent" aria-hidden />
                 {r.href ? (
-                  <a href={r.href} target="_blank" rel="noreferrer" className="hover:text-accent">
+                  <a href={r.href} target="_blank" rel="noreferrer" className="hover:text-accent-text">
                     {t("role", { title: r.title, org: r.org })}
                   </a>
                 ) : (

@@ -42,7 +42,7 @@
 }
 .card:has(> .cover:focus-visible),
 .stackRow:has(.cover:focus-visible) {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--j-label);
   outline-offset: 4px;
 }
 @media (hover: hover) {
@@ -51,7 +51,7 @@
   }
   .card:has(> .cover:hover) .cta,
   .stackRow:has(.cover:hover) {
-    color: var(--accent);
+    color: var(--j-label);
   }
 }
 

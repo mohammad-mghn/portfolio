@@ -78,7 +78,7 @@ export async function ExperienceTimeline({
                   </p>
                   <h3 className={recent ? "text-big mt-4" : "text-statement mt-4"}>
                     {g.url ? (
-                      <a href={g.url} target="_blank" rel="noreferrer" className="hover:text-accent">
+                      <a href={g.url} target="_blank" rel="noreferrer" className="hover:text-accent-text">
                         {g.company}
                       </a>
                     ) : (

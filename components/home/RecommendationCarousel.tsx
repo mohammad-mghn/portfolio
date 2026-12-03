@@ -199,7 +199,7 @@ export function RecommendationCarousel({
                 <Link
                   href={`/recommendations#${r.id}`}
                   data-cursor="read"
-                  className="text-label mt-5 inline-flex items-center gap-2 self-start hover:text-accent"
+                  className="text-label mt-5 inline-flex items-center gap-2 self-start hover:text-accent-text"
                 >
                   {labels.readFull}
                   <span aria-hidden className="inline-block rtl:-scale-x-100">

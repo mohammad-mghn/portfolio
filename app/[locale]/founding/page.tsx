@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/founding
 }
 
 const pill =
-  "text-label inline-flex items-center gap-2 rounded-full border border-current/25 px-4 py-2.5 transition-colors duration-500 ease-house hover:border-accent hover:text-accent";
+  "text-label inline-flex items-center gap-2 rounded-full border border-current/25 px-4 py-2.5 transition-colors duration-500 ease-house hover:border-accent-text hover:text-accent-text";
 
 export default async function FoundingPage({ params }: PageProps<"/[locale]/founding">) {
   const { locale } = await params;
@@ -85,7 +85,7 @@ export default async function FoundingPage({ params }: PageProps<"/[locale]/foun
                 <div className="mt-8 flex flex-wrap gap-3">
                   {v.links.map((l) => (
                     <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className={pill}>
-                      {t("visit")} <span dir="ltr">{l.label}</span> ↗
+                      {t("visit")} <span dir="ltr">{l.label}</span> <span aria-hidden className="inline-block rtl:-scale-x-100">↗</span>
                     </a>
                   ))}
                   {slugs.includes(v.slug) ? (

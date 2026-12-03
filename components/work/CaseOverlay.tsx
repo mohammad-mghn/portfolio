@@ -59,7 +59,7 @@ export function CaseOverlay({ children, closeLabel, titleId }: { children: React
         <button
           type="button"
           onClick={close}
-          className="text-label sticky top-3 z-10 float-end me-3 mt-3 flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-paper hover:bg-accent"
+          className="text-label sticky top-3 z-10 float-end me-3 mt-3 flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-paper hover:bg-accent-ink"
         >
           {closeLabel}
           <span aria-hidden>✕</span>

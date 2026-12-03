@@ -69,14 +69,14 @@ export default async function ResumePage({ params }: PageProps<"/[locale]/resume
           >
             <ul className="text-label flex flex-wrap gap-x-6 gap-y-2 text-muted">
               <li>
-                <a href={`mailto:${site.email}`} className="hover:text-accent" dir="ltr">
+                <a href={`mailto:${site.email}`} className="hover:text-accent-text" dir="ltr">
                   {site.email}
                 </a>
               </li>
               {links.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} target="_blank" rel="noreferrer" className="hover:text-accent">
-                    {l.label} ↗
+                  <a href={l.href} target="_blank" rel="noreferrer" className="hover:text-accent-text">
+                    {l.label} <span aria-hidden className="inline-block rtl:-scale-x-100">↗</span>
                   </a>
                 </li>
               ))}
@@ -86,7 +86,7 @@ export default async function ResumePage({ params }: PageProps<"/[locale]/resume
               href="/resume.pdf"
               target="_blank"
               rel="noreferrer"
-              className="text-label inline-flex items-center gap-3 rounded-full bg-ink px-5 py-3.5 text-paper transition-colors duration-500 ease-house hover:bg-accent"
+              className="text-label inline-flex items-center gap-3 rounded-full bg-ink px-5 py-3.5 text-paper transition-colors duration-500 ease-house hover:bg-accent-ink"
             >
               {t("pdf")} <span aria-hidden>↓</span>
             </a>
@@ -124,7 +124,7 @@ export default async function ResumePage({ params }: PageProps<"/[locale]/resume
             <article key={p.slug} data-reveal>
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                 <h3 className="text-lead font-semibold">
-                  <Link href={`/work/${p.slug}`} className="hover:text-accent">
+                  <Link href={`/work/${p.slug}`} className="hover:text-accent-text">
                     {p.title}
                   </Link>
                 </h3>

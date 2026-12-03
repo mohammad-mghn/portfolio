@@ -61,9 +61,9 @@ export function ProfileList({ profiles, label }: { profiles: SocialLink[]; label
               data-cursor="open"
               target="_blank"
               rel="noreferrer"
-              className="flex flex-col gap-1 py-5 pe-4 transition-colors duration-500 ease-house hover:text-accent"
+              className="flex flex-col gap-1 py-5 pe-4 transition-colors duration-500 ease-house hover:text-accent-text"
             >
-              <span className="text-lead">{p.label} ↗</span>
+              <span className="text-lead">{p.label} <span aria-hidden className="inline-block rtl:-scale-x-100">↗</span></span>
               {p.handle ? (
                 <span className="text-label text-muted" dir="ltr">
                   {p.handle}

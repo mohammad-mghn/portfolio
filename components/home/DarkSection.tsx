@@ -38,7 +38,7 @@ export function DarkSection({
       ref={ref}
       id={id}
       aria-labelledby={labelledBy}
-      className={clsx("relative z-1 bg-night text-[#ece8df] [--hair:#2c2d29]", className)}
+      className={clsx("relative z-1 bg-night text-night-ink [--accent-text:var(--accent)] [--hair:var(--night-hair)] [--pill-hover-bg:var(--night-ink)] [--pill-hover-fg:var(--night)]", className)}
     >
       {children}
     </section>

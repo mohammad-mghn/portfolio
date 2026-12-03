@@ -35,7 +35,7 @@ export async function Contact({
   const linkedin = site.socials.find((s) => s.label === "LinkedIn");
 
   return (
-    <DarkSection id="contact" labelledBy="contact-title" className="flex flex-col justify-between border-t border-[#2c2d29] pt-(--space-band) pb-6">
+    <DarkSection id="contact" labelledBy="contact-title" className="flex flex-col justify-between border-t border-night-hair pt-(--space-band) pb-6">
       <div className="grid-12 gap-y-10">
         {index ? (
           <p className="text-label col-span-full flex gap-3 opacity-70" data-reveal>
@@ -61,7 +61,7 @@ export async function Contact({
               <p className="text-label mb-3 opacity-60">{t("openTo")}</p>
               <ul className="flex flex-wrap gap-2">
                 {site.openTo.map((x) => (
-                  <li key={x} className="text-label rounded-full border border-[#2f302b] px-3 py-2">
+                  <li key={x} className="text-label rounded-full border border-hair px-3 py-2">
                     {x}
                   </li>
                 ))}
@@ -70,7 +70,7 @@ export async function Contact({
           ) : null}
         </div>
         <div className="col-span-full flex flex-col items-start gap-4 md:col-span-6 md:col-start-7" data-reveal>
-          <a href={`mailto:${site.email}`} data-cursor="mail" className="text-statement [overflow-wrap:anywhere] hover:text-accent" dir="ltr">
+          <a href={`mailto:${site.email}`} data-cursor="mail" className="text-statement [overflow-wrap:anywhere] hover:text-accent-text" dir="ltr">
             {site.email}
           </a>
           <div className="flex flex-wrap gap-3">
@@ -80,9 +80,9 @@ export async function Contact({
                 data-cursor="talk"
                 target="_blank"
                 rel="noreferrer"
-                className="text-label rounded-full bg-accent px-4 py-2.5 text-night transition-colors duration-500 ease-house hover:bg-[#ece8df]"
+                className="text-label rounded-full bg-accent px-4 py-2.5 text-night transition-colors duration-500 ease-house hover:bg-night-ink"
               >
-                {t("book")} ↗
+                {t("book")} <span aria-hidden className="inline-block rtl:-scale-x-100">↗</span>
               </a>
             ) : null}
             <CopyEmail email={site.email} label={t("copy")} copiedLabel={t("copied")} />
@@ -92,15 +92,15 @@ export async function Contact({
                 data-cursor="open"
                 target="_blank"
                 rel="noreferrer"
-                className="text-label rounded-full border border-current/30 px-4 py-2.5 transition-colors duration-500 ease-house hover:border-accent hover:text-accent"
+                className="text-label rounded-full border border-current/30 px-4 py-2.5 transition-colors duration-500 ease-house hover:border-accent-text hover:text-accent-text"
               >
-                LinkedIn ↗
+                LinkedIn <span aria-hidden className="inline-block rtl:-scale-x-100">↗</span>
               </a>
             ) : null}
             <Link
               href="/resume"
               data-cursor="go"
-              className="text-label rounded-full border border-current/30 px-4 py-2.5 transition-colors duration-500 ease-house hover:border-accent hover:text-accent"
+              className="text-label rounded-full border border-current/30 px-4 py-2.5 transition-colors duration-500 ease-house hover:border-accent-text hover:text-accent-text"
             >
               {t("resume")}
             </Link>
@@ -114,8 +114,8 @@ export async function Contact({
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {site.socials.map((s) => (
               <li key={s.href}>
-                <a href={s.href} data-cursor="open" target="_blank" rel="noreferrer" className="text-label hover:text-accent">
-                  {s.label} ↗
+                <a href={s.href} data-cursor="open" target="_blank" rel="noreferrer" className="text-label hover:text-accent-text">
+                  {s.label} <span aria-hidden className="inline-block rtl:-scale-x-100">↗</span>
                 </a>
               </li>
             ))}
@@ -126,7 +126,7 @@ export async function Contact({
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {pages.map((p) => (
               <li key={p.href}>
-                <Link href={p.href} data-cursor="go" className="text-label hover:text-accent">
+                <Link href={p.href} data-cursor="go" className="text-label hover:text-accent-text">
                   {p.label}
                 </Link>
               </li>
@@ -135,7 +135,7 @@ export async function Contact({
         </nav>
         {onContactPage ? null : (
           <div className="col-span-full flex md:col-span-2 md:justify-end" data-reveal>
-            <Link href="/contact" data-cursor="go" className="text-label hover:text-accent">
+            <Link href="/contact" data-cursor="go" className="text-label hover:text-accent-text">
               {t("contactPage")}{" "}
               <span aria-hidden className="inline-block rtl:-scale-x-100">
                 →
@@ -145,12 +145,12 @@ export async function Contact({
         )}
       </div>
 
-      <footer className="grid-12 mt-10 border-t border-[#2c2d29] pt-5" data-swarm="frame">
+      <footer className="grid-12 mt-10 border-t border-night-hair pt-5" data-swarm="frame">
         <p className="text-label col-span-2 opacity-60 md:col-span-4">
           © {year} {site.name}. {t("rights")}
         </p>
         <p className="text-label col-span-2 hidden opacity-60 md:col-span-4 md:block">{t("made")}</p>
-        <a href="#top" data-cursor="up" className="text-label col-span-2 text-end hover:text-accent md:col-span-4">
+        <a href="#top" data-cursor="up" className="text-label col-span-2 text-end hover:text-accent-text md:col-span-4">
           {t("backTop")} ↑
         </a>
       </footer>

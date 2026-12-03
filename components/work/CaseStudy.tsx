@@ -117,11 +117,11 @@ export async function CaseStudy({
                     "inline-flex items-center rounded-full transition-colors duration-500 ease-house",
                     // The first link is the main action (the live site when there is one): clearly bigger.
                     i === 0
-                      ? "gap-3 bg-ink px-8 py-4.5 font-mono text-[0.9rem] tracking-[0.08em] text-paper uppercase hover:bg-accent"
+                      ? "gap-3 bg-ink px-8 py-4.5 font-mono text-[0.9rem] tracking-[0.08em] text-paper uppercase hover:bg-accent-ink"
                       : "text-label gap-2 border border-ink/25 px-5 py-3.5 hover:border-ink",
                   )}
                 >
-                  {l.label} <span aria-hidden>↗</span>
+                  {l.label} <span aria-hidden className="inline-block rtl:-scale-x-100">↗</span>
                 </a>
               </li>
             ))}
@@ -241,7 +241,7 @@ function Shot({
         aria-hidden
         className="text-label pointer-events-none absolute end-4 bottom-4 flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-paper opacity-0 transition-opacity duration-500 ease-house group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100"
       >
-        {hint} ↗
+        {hint} <span aria-hidden className="inline-block rtl:-scale-x-100">↗</span>
       </span>
     </a>
   );

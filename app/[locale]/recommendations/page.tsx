@@ -67,9 +67,9 @@ export default async function RecommendationsPage({ params }: PageProps<"/[local
                       href={r.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-label mt-5 inline-flex items-center gap-2 hover:text-accent"
+                      className="text-label mt-5 inline-flex items-center gap-2 hover:text-accent-text"
                     >
-                      {r.source === "linkedin" ? t("read") : t("profile")} ↗
+                      {r.source === "linkedin" ? t("read") : t("profile")} <span aria-hidden className="inline-block rtl:-scale-x-100">↗</span>
                     </a>
                   ) : null}
                 </div>

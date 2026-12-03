@@ -46,7 +46,7 @@ export async function Beliefs({
       {beliefs.length ? (
         <ol className="mt-(--space-section-sm)">
         {beliefs.map((b, i) => (
-          <li key={b.text} className="grid-12 gap-y-3 border-t border-[#2c2d29] py-8 last:border-b" data-reveal>
+          <li key={b.text} className="grid-12 gap-y-3 border-t border-night-hair py-8 last:border-b" data-reveal>
             <p className="text-label col-span-full opacity-60 md:col-span-3">
               {formatIndex(i + 1, locale)} — {t("mine")}
             </p>
@@ -65,7 +65,7 @@ export async function Beliefs({
               </p>
               <ul className={groups.length === 1 ? "grid gap-x-8 md:grid-cols-3" : "flex flex-col"}>
                 {g.items.map((q) => (
-                  <li key={q.text} className="border-t border-[#2c2d29] py-6" data-reveal>
+                  <li key={q.text} className="border-t border-night-hair py-6" data-reveal>
                     <blockquote className="text-lead">
                       <span aria-hidden className="accent text-accent">“</span>
                       {q.text}

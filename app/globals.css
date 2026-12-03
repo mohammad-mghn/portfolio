@@ -17,6 +17,13 @@
   --night: #121311;
   --night-2: #1c1d1a;
   --night-hair: #2c2d29;
+  /* Text on night surfaces (contact, menu, the dark end of the journey). */
+  --night-ink: #ece8df;
+  /*
+   * Orange for text, links and focus rings: the darker orange on paper (4.8:1; the bright one is
+   * 2.6:1 there), the bright one on night surfaces, which set it back to --accent.
+   */
+  --accent-text: var(--accent-ink);
 
   /* Surfaces the journey scene can tween */
   --scene-bg: var(--paper);
@@ -108,6 +115,9 @@
   --color-accent-ink: var(--accent-ink);
   --color-night: var(--night);
   --color-night-2: var(--night-2);
+  --color-night-ink: var(--night-ink);
+  --color-night-hair: var(--night-hair);
+  --color-accent-text: var(--accent-text);
 
   --font-sans: var(--font-body);
   --font-display: var(--font-head);
@@ -147,11 +157,11 @@
     overflow-x: clip;
   }
   ::selection {
-    background: var(--accent);
-    color: var(--paper);
+    background: var(--accent-ink);
+    color: var(--night-ink);
   }
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-text);
     outline-offset: 3px;
   }
   img,
