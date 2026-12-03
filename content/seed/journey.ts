@@ -5,6 +5,7 @@
  * The journey follows work experience, oldest first. A stop only points at things that already
  * exist: experience roles, a venture, or 1–3 projects. Names, dates and covers are read from those,
  * so nothing is typed twice. Roles are the big stops; the projects built there follow as small cards.
+ * A venture is its own product, so it gets no project card: one would only repeat the stop before it.
  * The one exception is a "note": a free-text stop, used for the closing "Now" card.
  */
 import type { L } from "@/lib/content/types";
@@ -87,11 +88,9 @@ export const journey: { _id: "journey"; _type: "journey"; stops: SeedJourneyStop
 
     // 2025 — Rooza (co-founder)
     { _key: "rooza", _type: "journeyVenture", venture: "venture.rooza", weight: "major" },
-    { _key: "p-rooza", _type: "journeyProject", projects: ["project.rooza"] },
 
     // 2026 — Agent Assist (co-founder)
     { _key: "agent-assist", _type: "journeyVenture", venture: "venture.agent-assist", weight: "major" },
-    { _key: "p-agent-assist", _type: "journeyProject", projects: ["project.agent-assist"] },
 
     // Now — where the journey is heading, in his own words
     {
